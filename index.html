@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gwenywere · visualizaciones y apps</title>
+<meta name="description" content="Gráficos, mapas y pequeñas apps hechas con datos públicos: empleo del tiempo, nacimientos, extranjeros en España, videoclips por provincia y más.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="gwenywere · visualizaciones y apps">
+<meta property="og:description" content="Gráficos, mapas y pequeñas apps hechas con datos públicos.">
+<meta property="og:url" content="https://gwenywere.github.io/">
+<meta property="og:image" content="https://gwenywere.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%233CB1C3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23913CC3'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%236EC33C'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%23C34E3C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  /* Grises y acentos de palette.css */
+  :root{
+    color-scheme:light dark;
+    --bg:#F6F7F7;
+    --panel:#FFFFFF;
+    --fg:#191B1C;
+    --fg-muted:#595F61;
+    --line:#DCE0E2;
+    --line-strong:#C2C9CC;
+    --accent:#1F6671;
+    --shadow:0 6px 20px rgba(25,27,28,.10);
+    --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --f-display:"Space Grotesk","Inter",system-ui,sans-serif;
+    --f-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#111314;
+      --panel:#191B1C;
+      --fg:#EDEFF0;
+      --fg-muted:#C2C9CC;
+      --line:#2C2F31;
+      --line-strong:#383B3D;
+      --accent:#4CDBF0;
+      --shadow:0 6px 20px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{background:var(--bg)}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:56px 20px 48px}
+
+  header{margin-bottom:40px}
+  .eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);margin:0}
+  h1{font-family:var(--f-display);font-weight:600;font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:8px 0 12px}
+  .lede{font-size:16px;line-height:1.55;color:var(--fg-muted);max-width:60ch;margin:0}
+
+  .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+  .card{height:100%;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .card:hover{border-color:var(--line-strong);box-shadow:var(--shadow);transform:translateY(-2px)}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .thumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:var(--line);border-bottom:1px solid var(--line)}
+  .body{display:flex;flex-direction:column;gap:8px;padding:18px 20px 20px;flex:1}
+  .card h2{font-family:var(--f-display);font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.01em;text-wrap:balance;margin:0}
+  .card h2 .arrow{display:inline-block;color:var(--fg-muted);transition:transform .15s,color .15s}
+  .card:hover h2 .arrow{transform:translateX(3px);color:var(--accent)}
+  .desc{color:var(--fg-muted);margin:0;font-size:14.5px}
+  .meta{margin-top:auto;padding-top:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg-muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .date{margin-left:auto;font-family:var(--f-mono);font-size:11px;color:var(--fg-muted);white-space:nowrap}
+
+  footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--fg-muted)}
+  footer a{color:inherit;text-underline-offset:2px}
+  footer a:hover{color:var(--fg)}
+
+  @media (prefers-reduced-motion:reduce){
+    .card,.card h2 .arrow{transition:none}
+    .card:hover{transform:none}
+    .card:hover h2 .arrow{transform:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">gwenywere</p>
+    <h1>Visualizaciones y apps</h1>
+    <p class="lede">Gráficos, mapas y pequeñas apps que hago con datos públicos y comparto con amigos. Toca cualquiera para abrirla.</p>
+  </header>
+
+  <main>
+    <!--
+      Para añadir un proyecto nuevo: copia uno de los bloques <li> de abajo,
+      cambia el enlace, la imagen, el título, el texto y las etiquetas.
+      Las capturas van en img/ (800×500, ver tools/captura.py).
+      Orden: lo más reciente arriba.
+    -->
+    <ul class="grid">
+
+      <li>
+        <a class="card" href="https://gwenywere.github.io/empleo-del-tiempo-2024-2025/es/">
+          <img class="thumb" src="img/empleo-del-tiempo.webp" alt="" width="800" height="500" loading="lazy">
+          <div class="body">
+            <p class="eyebrow">INE · Encuesta de Empleo del Tiempo</p>
+            <h2>Empleo del tiempo 2024-2025 <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">Cómo reparten el día mujeres y hombres en España: trabajo pagado, hogar y cuidados, y tiempo libre, por edad, tipo de hogar y región.</p>
+            <div class="meta">
+              <span class="tag">Español · English</span>
+              <span class="date">dic 2026</span>
+            </div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" href="https://gwenywere.github.io/music-video-provinces/">
+          <img class="thumb" src="img/videoclips.webp" alt="" width="800" height="500" loading="lazy">
+          <div class="body">
+            <p class="eyebrow">YouTube · Wikipedia · Wikidata · prensa</p>
+            <h2>Videoclips por provincia <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">El videoclip más visto rodado en cada provincia e isla, en un mapa. Busca un artista o una canción para ver dónde se rodaron sus vídeos.</p>
+            <div class="meta">
+              <span class="tag">Mapa</span>
+              <span class="tag">Español</span>
+              <span class="date">dic 2026</span>
+            </div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" href="https://gwenywere.github.io/extranjeros/">
+          <img class="thumb" src="img/extranjeros.webp" alt="" width="800" height="500" loading="lazy">
+          <div class="body">
+            <p class="eyebrow">INE · Seguridad Social · SEPE · Eustat</p>
+            <h2>Extranjeros en España <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">Cuántos extranjeros hay en España y en Euskadi, cuántos trabajan o buscan trabajo, cuántos cobran prestaciones y cuántos están en riesgo de pobreza.</p>
+            <div class="meta">
+              <span class="tag">En inglés</span>
+              <span class="date">nov 2026</span>
+            </div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" href="https://gwenywere.github.io/nacimientos/">
+          <img class="thumb" src="img/nacimientos.webp" alt="" width="800" height="500" loading="lazy">
+          <div class="body">
+            <p class="eyebrow">INE · Microdatos de nacimientos</p>
+            <h2>Nacimientos 1975–2025 <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">Los nacimientos en España de 1975 a 2025, a partir de los microdatos del INE: hijos por mujer, edad de la madre y del padre, cesáreas, partos múltiples. Se puede filtrar por provincia.</p>
+            <div class="meta">
+              <span class="tag">En inglés</span>
+              <span class="date">nov 2026</span>
+            </div>
+          </div>
+        </a>
+      </li>
+
+      <li>
+        <a class="card" href="https://gwenywere.github.io/my-dna/">
+          <img class="thumb" src="img/my-dna.webp" alt="" width="800" height="500" loading="lazy">
+          <div class="body">
+            <p class="eyebrow">Personal · genética</p>
+            <h2>Mi ADN <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">Un informe de mi genoma a partir de un archivo de MyHeritage y una secuenciación: ascendencia, poblaciones antiguas, rasgos y más.</p>
+            <div class="meta">
+              <span class="tag">En inglés</span>
+              <span class="date">nov 2026</span>
+            </div>
+          </div>
+        </a>
+      </li>
+
+    </ul>
+  </main>
+
+  <footer>
+    <p>El código de cada página está en <a href="https://github.com/gwenywere">github.com/gwenywere</a>.</p>
+  </footer>
+
+</div>
+</body>
+</html>
