@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>gwenywere · visualizaciones y apps</title>
-<meta name="description" content="Gráficos, mapas y pequeñas apps hechas con datos públicos: empleo del tiempo, nacimientos, extranjeros en España, videoclips por provincia y más.">
+<title>gwenywere · visualizations and apps</title>
+<meta name="description" content="Charts, maps and small apps made with public data: time use, births, foreigners in Spain, music videos by province and more.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="gwenywere · visualizaciones y apps">
-<meta property="og:description" content="Gráficos, mapas y pequeñas apps hechas con datos públicos.">
+<meta property="og:title" content="gwenywere · visualizations and apps">
+<meta property="og:description" content="Charts, maps and small apps made with public data.">
 <meta property="og:url" content="https://gwenywere.github.io/">
 <meta property="og:image" content="https://gwenywere.github.io/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://gwenywere.github.io/">
+<link rel="alternate" hreflang="es" href="https://gwenywere.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://gwenywere.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='13' height='13' rx='3' fill='%233CB1C3'/%3E%3Crect x='17' y='2' width='13' height='13' rx='3' fill='%23913CC3'/%3E%3Crect x='2' y='17' width='13' height='13' rx='3' fill='%236EC33C'/%3E%3Crect x='17' y='17' width='13' height='13' rx='3' fill='%23C34E3C'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,21 +79,31 @@
     .card:hover{transform:none}
     .card:hover h2 .arrow{transform:none}
   }
+
+  .top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .lang{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--fg-muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .lang:hover{color:var(--fg);border-color:var(--line-strong)}
+  .lang:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <header>
-    <p class="eyebrow">gwenywere</p>
-    <h1>Visualizaciones y apps</h1>
-    <p class="lede">Gráficos, mapas y pequeñas apps que hago con datos públicos y comparto con amigos. Toca cualquiera para abrirla.</p>
+    <div class="top">
+      <p class="eyebrow">gwenywere</p>
+      <a class="lang" href="es/" hreflang="es" lang="es">Español</a>
+    </div>
+    <h1>Visualizations and apps</h1>
+    <p class="lede">Charts, maps and small apps I make with public data and share with friends. Tap one to open it.</p>
   </header>
 
   <main>
     <!--
-      Para añadir un proyecto nuevo: copia uno de los bloques <li> de abajo,
-      cambia el enlace, la imagen, el título, el texto y las etiquetas.
+      Hay dos portadas con los mismos proyectos: index.html (inglés, la principal)
+      y es/index.html (español). Un proyecto nuevo va en las dos: copia uno de los
+      bloques <li> de abajo y cambia el enlace (a la versión en ese idioma, si la hay),
+      la imagen, el título, el texto y las etiquetas.
       Las capturas van en img/ (800×500, ver tools/captura.py).
       Orden: lo más reciente arriba.
     -->
@@ -101,27 +114,27 @@
           <img class="thumb" src="img/pitchfork.webp" alt="" width="800" height="500" loading="lazy">
           <div class="body">
             <p class="eyebrow">Pitchfork · Internet Archive · MusicBrainz</p>
-            <h2>¿Se ha ablandado Pitchfork? <span class="arrow" aria-hidden="true">→</span></h2>
-            <p class="desc">Treinta años de notas de Pitchfork, con las reseñas de 1996–99 recuperadas del Internet Archive. Y un buscador para hacer tus propias listas de discos.</p>
+            <h2>Has Pitchfork gone soft? <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">Thirty years of Pitchfork scores, with the 1996–99 reviews recovered from the Internet Archive. Plus a search tool for making your own album lists.</p>
             <div class="meta">
-              <span class="tag">Buscador</span>
+              <span class="tag">Search tool</span>
               <span class="tag">English · Español</span>
-              <span class="date">dic 2026</span>
+              <span class="date">Dec 2026</span>
             </div>
           </div>
         </a>
       </li>
 
       <li>
-        <a class="card" href="https://gwenywere.github.io/empleo-del-tiempo-2024-2025/es/">
+        <a class="card" href="https://gwenywere.github.io/empleo-del-tiempo-2024-2025/">
           <img class="thumb" src="img/empleo-del-tiempo.webp" alt="" width="800" height="500" loading="lazy">
           <div class="body">
-            <p class="eyebrow">INE · Encuesta de Empleo del Tiempo</p>
-            <h2>Empleo del tiempo 2024-2025 <span class="arrow" aria-hidden="true">→</span></h2>
-            <p class="desc">Cómo reparten el día mujeres y hombres en España: trabajo pagado, hogar y cuidados, y tiempo libre, por edad, tipo de hogar y región.</p>
+            <p class="eyebrow">INE · Time Use Survey</p>
+            <h2>Time use in Spain 2024-2025 <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">How women and men in Spain split their day: paid work, housework and care, and free time, by age, household type and region.</p>
             <div class="meta">
-              <span class="tag">Español · English</span>
-              <span class="date">dic 2026</span>
+              <span class="tag">English · Español</span>
+              <span class="date">Dec 2026</span>
             </div>
           </div>
         </a>
@@ -131,13 +144,13 @@
         <a class="card" href="https://gwenywere.github.io/music-video-provinces/">
           <img class="thumb" src="img/videoclips.webp" alt="" width="800" height="500" loading="lazy">
           <div class="body">
-            <p class="eyebrow">YouTube · Wikipedia · Wikidata · prensa</p>
-            <h2>Videoclips por provincia <span class="arrow" aria-hidden="true">→</span></h2>
-            <p class="desc">El videoclip más visto rodado en cada provincia e isla, en un mapa. Busca un artista o una canción para ver dónde se rodaron sus vídeos.</p>
+            <p class="eyebrow">YouTube · Wikipedia · Wikidata · press</p>
+            <h2>Music videos by province <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">The most-watched music video shot in each Spanish province and island, on a map. Search for an artist or a song to see where their videos were filmed.</p>
             <div class="meta">
-              <span class="tag">Mapa</span>
-              <span class="tag">Español</span>
-              <span class="date">dic 2026</span>
+              <span class="tag">Map</span>
+              <span class="tag">In Spanish</span>
+              <span class="date">Dec 2026</span>
             </div>
           </div>
         </a>
@@ -147,12 +160,11 @@
         <a class="card" href="https://gwenywere.github.io/extranjeros/">
           <img class="thumb" src="img/extranjeros.webp" alt="" width="800" height="500" loading="lazy">
           <div class="body">
-            <p class="eyebrow">INE · Seguridad Social · SEPE · Eustat</p>
-            <h2>Extranjeros en España <span class="arrow" aria-hidden="true">→</span></h2>
-            <p class="desc">Cuántos extranjeros hay en España y en Euskadi, cuántos trabajan o buscan trabajo, cuántos cobran prestaciones y cuántos están en riesgo de pobreza.</p>
+            <p class="eyebrow">INE · Social Security · SEPE · Eustat</p>
+            <h2>Foreigners in Spain <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">How many foreigners live in Spain and the Basque Country, how many work or are looking for work, how many receive benefits and how many are at risk of poverty.</p>
             <div class="meta">
-              <span class="tag">En inglés</span>
-              <span class="date">nov 2026</span>
+              <span class="date">Nov 2026</span>
             </div>
           </div>
         </a>
@@ -162,12 +174,11 @@
         <a class="card" href="https://gwenywere.github.io/nacimientos/">
           <img class="thumb" src="img/nacimientos.webp" alt="" width="800" height="500" loading="lazy">
           <div class="body">
-            <p class="eyebrow">INE · Microdatos de nacimientos</p>
-            <h2>Nacimientos 1975–2025 <span class="arrow" aria-hidden="true">→</span></h2>
-            <p class="desc">Los nacimientos en España de 1975 a 2025, a partir de los microdatos del INE: hijos por mujer, edad de la madre y del padre, cesáreas, partos múltiples. Se puede filtrar por provincia.</p>
+            <p class="eyebrow">INE · Birth microdata</p>
+            <h2>Births 1975–2025 <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">Births in Spain from 1975 to 2025, from INE microdata: children per woman, age of the mother and the father, caesareans, multiple births. Can be filtered by province.</p>
             <div class="meta">
-              <span class="tag">En inglés</span>
-              <span class="date">nov 2026</span>
+              <span class="date">Nov 2026</span>
             </div>
           </div>
         </a>
@@ -177,12 +188,11 @@
         <a class="card" href="https://gwenywere.github.io/my-dna/">
           <img class="thumb" src="img/my-dna.webp" alt="" width="800" height="500" loading="lazy">
           <div class="body">
-            <p class="eyebrow">Personal · genética</p>
-            <h2>Mi ADN <span class="arrow" aria-hidden="true">→</span></h2>
-            <p class="desc">Un informe de mi genoma a partir de un archivo de MyHeritage y una secuenciación: ascendencia, poblaciones antiguas, rasgos y más.</p>
+            <p class="eyebrow">Personal · genetics</p>
+            <h2>My DNA <span class="arrow" aria-hidden="true">→</span></h2>
+            <p class="desc">A report on my genome from a MyHeritage file and a sequencing test: ancestry, ancient populations, traits and more.</p>
             <div class="meta">
-              <span class="tag">En inglés</span>
-              <span class="date">nov 2026</span>
+              <span class="date">Nov 2026</span>
             </div>
           </div>
         </a>
@@ -192,7 +202,7 @@
   </main>
 
   <footer>
-    <p>El código de cada página está en <a href="https://github.com/gwenywere">github.com/gwenywere</a>.</p>
+    <p>The code for each page is on <a href="https://github.com/gwenywere">github.com/gwenywere</a>.</p>
   </footer>
 
 </div>

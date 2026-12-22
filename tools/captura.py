@@ -5,9 +5,13 @@ Uso:
     python tools/captura.py videoclips https://gwenywere.github.io/music-video-provinces/
 
 Guarda img/NOMBRE.webp (800×500), una captura de la parte de arriba de la página.
-Para la imagen de vista previa de la portada (img/og.png, la que sale al compartir
-el enlace), usa:
+Para las imágenes de vista previa de las portadas (las que salen al compartir el
+enlace: img/og.png de la inglesa, img/og-es.png de la española), usa:
     python tools/captura.py --og
+
+Si un proyecto tiene versión en inglés y en español, haz una miniatura de cada una:
+    python tools/captura.py pitchfork https://gwenywere.github.io/pitchfork/
+    python tools/captura.py pitchfork-es https://gwenywere.github.io/pitchfork/es/
 
 Necesita playwright (con chromium instalado) y Pillow.
 """
@@ -43,9 +47,10 @@ async def shoot(url, out_png, width, height, wait_ms=3500):
 def main():
     IMG.mkdir(exist_ok=True)
     if sys.argv[1:] == ["--og"]:
-        out = IMG / "og.png"
-        asyncio.run(shoot((ROOT / "index.html").as_uri(), out, 1200, 630, wait_ms=1500))
-        print("Guardado", out)
+        for page, name in (("index.html", "og.png"), ("es/index.html", "og-es.png")):
+            out = IMG / name
+            asyncio.run(shoot((ROOT / page).as_uri(), out, 1200, 630, wait_ms=1500))
+            print("Guardado", out)
         return
     if len(sys.argv) != 3:
         sys.exit(__doc__)
